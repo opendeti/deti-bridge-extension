@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deti Bridge</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header class="header">
+        <div class="mark" aria-hidden="true">D</div>
+        <div class="title-wrap">
+          <h1>Deti Bridge</h1>
+          <p class="subtitle">All-in-One Session Connector</p>
+        </div>
+        <button id="refresh" class="icon-btn" type="button" title="Rescan local Deti MCP plugins">
+          Refresh
+        </button>
+      </header>
+
+      <section id="pluginListWrap" class="plugin-list-wrap" hidden>
+        <div class="section-label">Detected Deti Plugins</div>
+        <div id="pluginList" class="plugin-list" role="listbox" aria-label="Detected Deti MCP plugins"></div>
+      </section>
+
+      <div id="tabHint" class="tab-hint" hidden></div>
+
+      <div id="status" class="status" role="status">Scanning local Deti MCP plugins…</div>
+
+      <div id="domainMeta" class="domain-meta" hidden></div>
+
+      <label class="field" for="accountId">
+        <span>Target Account ID (optional)</span>
+        <input
+          id="accountId"
+          type="text"
+          maxlength="48"
+          placeholder="Auto-match waiting account (or e.g. work)"
+          autocomplete="off"
+        />
+        <div id="pendingAccountChips" class="chips" hidden></div>
+      </label>
+
+      <label class="field" for="profileLabel">
+        <span>Account label (optional)</span>
+        <input
+          id="profileLabel"
+          type="text"
+          maxlength="60"
+          placeholder="e.g. Personal, Work, Google AI Ultra"
+          autocomplete="off"
+        />
+      </label>
+
+      <button id="connect" class="primary-btn" type="button" disabled>Connect Plugin</button>
+
+      <p class="privacy">
+        Transfers session cookies strictly to <code>127.0.0.1</code> on this machine.
+        Passwords and 2FA codes are never accessed.
+      </p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
