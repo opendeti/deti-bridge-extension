@@ -12,54 +12,54 @@
         <div class="mark" aria-hidden="true">D</div>
         <div class="title-wrap">
           <h1>Deti Bridge</h1>
-          <p class="subtitle">All-in-One Session Connector</p>
+          <p class="subtitle" data-i18n="subtitle">Sign in to Deti with this browser</p>
         </div>
-        <button id="refresh" class="icon-btn" type="button" title="Rescan local Deti MCP plugins">
-          Refresh
-        </button>
+        <button id="refresh" class="icon-btn" type="button" data-i18n="refresh">Refresh</button>
       </header>
 
-      <section id="pluginListWrap" class="plugin-list-wrap" hidden>
-        <div class="section-label">Detected Deti Plugins</div>
-        <div id="pluginList" class="plugin-list" role="listbox" aria-label="Detected Deti MCP plugins"></div>
+      <section class="local-section" aria-labelledby="localTitle">
+        <div id="localTitle" class="section-label" data-i18n="localTitle">This machine</div>
+        <p id="localLead" class="hint" data-i18n="localLooking">Looking for Deti on this machine…</p>
+
+        <div id="localTrustRow" class="pair-row" hidden>
+          <button id="localTrust" class="link-btn" type="button" data-i18n="localTrust">Use this key</button>
+        </div>
+
+        <form id="addressForm" class="field pair-form" hidden>
+          <label for="detiAddress"><span data-i18n="addressLabel">Deti address on this machine</span></label>
+          <div class="pair-input">
+            <input id="detiAddress" type="text" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:7979" />
+            <button class="secondary-btn" type="submit" data-i18n="pairSave">Save</button>
+          </div>
+        </form>
+
+        <div id="localSites" class="site-list"></div>
+        <div id="status" class="status" role="status" hidden></div>
+        <p class="privacy" data-i18n="localPrivacy">Connect seals the session to the Deti on this machine and sends it only to 127.0.0.1. Passwords and 2FA codes are never read.</p>
       </section>
 
-      <div id="tabHint" class="tab-hint" hidden></div>
+      <section class="copy-section" aria-labelledby="copyTitle">
+        <div id="copyTitle" class="section-label" data-i18n="copyTitle">Another machine</div>
+        <p class="hint" data-i18n="copyLead">Deti runs on another machine? Copy the session here and paste it on Deti's admin page.</p>
 
-      <div id="status" class="status" role="status">Scanning local Deti MCP plugins…</div>
+        <div id="paired" class="pair-row" hidden>
+          <span class="pair-text"><span data-i18n="pairedWith">Paired with Deti</span> <code id="pairedFingerprint"></code></span>
+          <button id="pairChange" class="link-btn" type="button" data-i18n="pairChange">Change</button>
+        </div>
+        <form id="pairForm" class="field pair-form" hidden>
+          <label for="detiKey"><span data-i18n="pairLabel">Deti key (from the admin page, «Paste session»)</span></label>
+          <div class="pair-input">
+            <input id="detiKey" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="pairPlaceholder" placeholder="deti-key.v1.…" />
+            <button class="secondary-btn" type="submit" data-i18n="pairSave">Save</button>
+          </div>
+          <button id="pairCancel" class="link-btn" type="button" data-i18n="pairCancel" hidden>Cancel</button>
+        </form>
 
-      <div id="domainMeta" class="domain-meta" hidden></div>
-
-      <label class="field" for="accountId">
-        <span>Target Account ID (optional)</span>
-        <input
-          id="accountId"
-          type="text"
-          maxlength="48"
-          placeholder="Auto-match waiting account (or e.g. work)"
-          autocomplete="off"
-        />
-        <div id="pendingAccountChips" class="chips" hidden></div>
-      </label>
-
-      <label class="field" for="profileLabel">
-        <span>Account label (optional)</span>
-        <input
-          id="profileLabel"
-          type="text"
-          maxlength="60"
-          placeholder="e.g. Personal, Work, Google AI Ultra"
-          autocomplete="off"
-        />
-      </label>
-
-      <button id="connect" class="primary-btn" type="button" disabled>Connect Plugin</button>
-
-      <p class="privacy">
-        Transfers session cookies strictly to <code>127.0.0.1</code> on this machine.
-        Passwords and 2FA codes are never accessed.
-      </p>
+        <div id="siteList" class="site-list"></div>
+        <div id="copyStatus" class="status" role="status" hidden></div>
+        <p class="privacy" data-i18n="copyPrivacy">The copied text is sealed to your Deti, works once for 10 minutes and is never shown here.</p>
+      </section>
     </main>
-    <script src="popup.js"></script>
+    <script type="module" src="popup.js"></script>
   </body>
 </html>

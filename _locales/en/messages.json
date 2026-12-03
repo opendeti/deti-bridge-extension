@@ -1,0 +1,243 @@
+{
+  "extName": {
+    "message": "Deti Bridge",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Signs Deti in with this browser's session of a site: sealed to Deti on this machine, or as text to paste on a Deti elsewhere.",
+    "description": "Extension description"
+  },
+  "copyTitle": {
+    "message": "Another machine",
+    "description": "Heading of the copy-session section"
+  },
+  "copyLead": {
+    "message": "Deti runs on another machine? Copy the session here and paste it on Deti's admin page («Connect» → «Paste session»).",
+    "description": "Lead of the copy-session section"
+  },
+  "pairedWith": {
+    "message": "Paired with Deti",
+    "description": "Before the fingerprint of the saved Deti key"
+  },
+  "pairChange": {
+    "message": "Change",
+    "description": "Change the saved Deti key"
+  },
+  "pairLabel": {
+    "message": "Deti key (admin page → «Connect» → «Paste session»)",
+    "description": "Label of the Deti key field"
+  },
+  "pairPlaceholder": {
+    "message": "deti-key.v1.…",
+    "description": "Placeholder of the Deti key field"
+  },
+  "pairSave": {
+    "message": "Save",
+    "description": "Save the Deti key"
+  },
+  "pairCancel": {
+    "message": "Cancel",
+    "description": "Keep the saved Deti key"
+  },
+  "pairSaved": {
+    "message": "Deti key saved. Fingerprint $P1$: check it matches the admin page.",
+    "description": "After saving the key; $1 = fingerprint",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCookies": {
+    "message": "$P1$ cookies from $P2$",
+    "description": "Row detail; $1 = count, $2 = site host",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "siteSignedOut": {
+    "message": "Not signed in to $P1$ in this profile",
+    "description": "Row detail when no cookies; $1 = site host",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "copySession": {
+    "message": "Copy session",
+    "description": "Button: copy the sealed session"
+  },
+  "copyReading": {
+    "message": "Reading the $P1$ session…",
+    "description": "While sealing; $1 = site",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyDone": {
+    "message": "$P1$ session copied ($P2$). Paste it on Deti's admin page before $P3$. It works once.",
+    "description": "After copying; $1 = site, $2 = size, $3 = time",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "copyPrivacy": {
+    "message": "The copied text is sealed to your Deti, works once for 10 minutes and is never shown here. Passwords and 2FA codes are never read.",
+    "description": "Privacy note of the copy section"
+  },
+  "errorBadKey": {
+    "message": "That is not a Deti key. Copy it again from the admin page («Copy Deti key»).",
+    "description": "Invalid Deti key"
+  },
+  "errorNotPaired": {
+    "message": "Paste the Deti key from the admin page first.",
+    "description": "Copy pressed without a key"
+  },
+  "errorNoCookies": {
+    "message": "No signed-in cookies for $P1$ in this profile. Sign in at $P2$ in a tab here first.",
+    "description": "No cookies; $1 = site, $2 = host",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errorTooLarge": {
+    "message": "The $P1$ session is larger than Deti accepts ($P3$).",
+    "description": "Too large; $1 = site, $3 = limit",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errorNoCrypto": {
+    "message": "This browser cannot seal the session. Update Chrome, Edge or Brave (version 133 or newer).",
+    "description": "No X25519 in WebCrypto"
+  },
+  "errorCopy": {
+    "message": "Could not copy the $P1$ session. Try again.",
+    "description": "Other copy error; $1 = site",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "subtitle": {
+    "message": "Sign in to Deti with this browser",
+    "description": "Header subtitle"
+  },
+  "refresh": {
+    "message": "Refresh",
+    "description": "Button: look again for Deti and the cookies"
+  },
+  "localTitle": {
+    "message": "This machine",
+    "description": "Heading of the same-machine section"
+  },
+  "localLooking": {
+    "message": "Looking for Deti on this machine…",
+    "description": "While looking for the local Deti"
+  },
+  "localFound": {
+    "message": "Deti on this machine (port $P1$, key $P2$). Press Connect on a site you are signed in to.",
+    "description": "Local Deti found; $1 = port, $2 = key fingerprint",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "localMissing": {
+    "message": "No Deti found on this machine. Start Deti, or set its address if it uses another port. Deti on another machine: use «Copy session» below.",
+    "description": "No local Deti"
+  },
+  "localKeyChanged": {
+    "message": "Deti on port $P1$ now shows another key ($P2$). If you reset Deti, press «Use this key»; otherwise something else answers on that port.",
+    "description": "The local Deti key changed; $1 = port, $2 = new fingerprint",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "localTrust": {
+    "message": "Use this key",
+    "description": "Accept the local Deti's new key"
+  },
+  "addressLabel": {
+    "message": "Deti address on this machine",
+    "description": "Label of the local Deti address field"
+  },
+  "errorBadAddress": {
+    "message": "Use http://127.0.0.1:<port> (the port of Deti's admin page).",
+    "description": "Invalid local Deti address"
+  },
+  "connect": {
+    "message": "Connect",
+    "description": "Button: hand the session to Deti on this machine"
+  },
+  "connectSending": {
+    "message": "Sending the $P1$ session to Deti…",
+    "description": "While connecting; $1 = site",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "connectDone": {
+    "message": "Done: Deti is signing $P1$ in with this session.",
+    "description": "After Deti took the session; $1 = site",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "connectFailed": {
+    "message": "Deti did not take the $P1$ session. Try again.",
+    "description": "Connect failed; $1 = site",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "localPrivacy": {
+    "message": "Connect seals the session to the Deti on this machine and sends it only to 127.0.0.1. Passwords and 2FA codes are never read.",
+    "description": "Privacy note of the same-machine section"
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "extName": {
+    "message": "Deti Bridge",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Đăng nhập Deti bằng phiên của một trang trong trình duyệt này: khoá gửi Deti máy này, hoặc thành đoạn để dán vào Deti ở máy khác.",
+    "description": "Extension description"
+  },
+  "copyTitle": {
+    "message": "Máy khác",
+    "description": "Heading of the copy-session section"
+  },
+  "copyLead": {
+    "message": "Deti chạy ở máy khác? Sao chép phiên ở đây rồi dán vào trang quản trị của Deti («Kết nối» → «Dán phiên»).",
+    "description": "Lead of the copy-session section"
+  },
+  "pairedWith": {
+    "message": "Đã ghép với Deti",
+    "description": "Before the fingerprint of the saved Deti key"
+  },
+  "pairChange": {
+    "message": "Đổi",
+    "description": "Change the saved Deti key"
+  },
+  "pairLabel": {
+    "message": "Khoá Deti (trang quản trị → «Kết nối» → «Dán phiên»)",
+    "description": "Label of the Deti key field"
+  },
+  "pairPlaceholder": {
+    "message": "deti-key.v1.…",
+    "description": "Placeholder of the Deti key field"
+  },
+  "pairSave": {
+    "message": "Lưu",
+    "description": "Save the Deti key"
+  },
+  "pairCancel": {
+    "message": "Huỷ",
+    "description": "Keep the saved Deti key"
+  },
+  "pairSaved": {
+    "message": "Đã lưu khoá Deti. Dấu vân tay $P1$: kiểm xem có khớp trang quản trị không.",
+    "description": "After saving the key; $1 = fingerprint",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCookies": {
+    "message": "$P1$ cookie từ $P2$",
+    "description": "Row detail; $1 = count, $2 = site host",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "siteSignedOut": {
+    "message": "Hồ sơ này chưa đăng nhập $P1$",
+    "description": "Row detail when no cookies; $1 = site host",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "copySession": {
+    "message": "Sao chép phiên",
+    "description": "Button: copy the sealed session"
+  },
+  "copyReading": {
+    "message": "Đang đọc phiên $P1$…",
+    "description": "While sealing; $1 = site",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyDone": {
+    "message": "Đã sao chép phiên $P1$ ($P2$). Dán vào trang quản trị của Deti trước $P3$. Chỉ dùng được một lần.",
+    "description": "After copying; $1 = site, $2 = size, $3 = time",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "copyPrivacy": {
+    "message": "Đoạn sao chép được khoá cho Deti của bạn, dùng một lần trong 10 phút và không bao giờ hiện ở đây. Không đọc mật khẩu hay mã 2FA.",
+    "description": "Privacy note of the copy section"
+  },
+  "errorBadKey": {
+    "message": "Đây không phải khoá Deti. Chép lại từ trang quản trị («Chép khoá Deti»).",
+    "description": "Invalid Deti key"
+  },
+  "errorNotPaired": {
+    "message": "Dán khoá Deti từ trang quản trị trước đã.",
+    "description": "Copy pressed without a key"
+  },
+  "errorNoCookies": {
+    "message": "Hồ sơ này chưa có cookie đăng nhập $P1$. Đăng nhập $P2$ trong một tab ở đây trước.",
+    "description": "No cookies; $1 = site, $2 = host",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errorTooLarge": {
+    "message": "Phiên $P1$ lớn hơn mức Deti nhận ($P3$).",
+    "description": "Too large; $1 = site, $3 = limit",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errorNoCrypto": {
+    "message": "Trình duyệt này không khoá được phiên. Cập nhật Chrome, Edge hoặc Brave (bản 133 trở lên).",
+    "description": "No X25519 in WebCrypto"
+  },
+  "errorCopy": {
+    "message": "Không sao chép được phiên $P1$. Thử lại.",
+    "description": "Other copy error; $1 = site",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "subtitle": {
+    "message": "Đăng nhập Deti bằng trình duyệt này",
+    "description": "Header subtitle"
+  },
+  "refresh": {
+    "message": "Làm mới",
+    "description": "Button: look again for Deti and the cookies"
+  },
+  "localTitle": {
+    "message": "Máy này",
+    "description": "Heading of the same-machine section"
+  },
+  "localLooking": {
+    "message": "Đang tìm Deti trên máy này…",
+    "description": "While looking for the local Deti"
+  },
+  "localFound": {
+    "message": "Deti trên máy này (cổng $P1$, khoá $P2$). Bấm Kết nối ở trang bạn đã đăng nhập.",
+    "description": "Local Deti found; $1 = port, $2 = key fingerprint",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "localMissing": {
+    "message": "Không thấy Deti trên máy này. Hãy mở Deti, hoặc nhập địa chỉ nếu Deti dùng cổng khác. Deti ở máy khác: dùng «Sao chép phiên» bên dưới.",
+    "description": "No local Deti"
+  },
+  "localKeyChanged": {
+    "message": "Deti ở cổng $P1$ giờ có khoá khác ($P2$). Nếu bạn vừa cài lại Deti, bấm «Dùng khoá này»; nếu không, có chương trình khác đang trả lời ở cổng đó.",
+    "description": "The local Deti key changed; $1 = port, $2 = new fingerprint",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "localTrust": {
+    "message": "Dùng khoá này",
+    "description": "Accept the local Deti's new key"
+  },
+  "addressLabel": {
+    "message": "Địa chỉ Deti trên máy này",
+    "description": "Label of the local Deti address field"
+  },
+  "errorBadAddress": {
+    "message": "Nhập dạng http://127.0.0.1:<cổng> (cổng của trang quản trị Deti).",
+    "description": "Invalid local Deti address"
+  },
+  "connect": {
+    "message": "Kết nối",
+    "description": "Button: hand the session to Deti on this machine"
+  },
+  "connectSending": {
+    "message": "Đang gửi phiên $P1$ cho Deti…",
+    "description": "While connecting; $1 = site",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "connectDone": {
+    "message": "Xong: Deti đang đăng nhập $P1$ bằng phiên này.",
+    "description": "After Deti took the session; $1 = site",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "connectFailed": {
+    "message": "Deti không nhận phiên $P1$. Thử lại.",
+    "description": "Connect failed; $1 = site",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "localPrivacy": {
+    "message": "Kết nối khoá phiên cho Deti trên máy này và chỉ gửi tới 127.0.0.1. Không đọc mật khẩu hay mã 2FA.",
+    "description": "Privacy note of the same-machine section"
+  }
+}
