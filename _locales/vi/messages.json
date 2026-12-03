@@ -4,7 +4,7 @@
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "Chuyển phiên đăng nhập của một trang cho Deti: tới plugin Deti trên máy này, hoặc thành đoạn đã khoá để dán vào Deti ở máy khác.",
+    "message": "Đăng nhập Deti bằng phiên của một trang trong trình duyệt này: khoá gửi Deti máy này, hoặc thành đoạn để dán vào Deti ở máy khác.",
     "description": "Extension description"
   },
   "copyTitle": {
@@ -148,5 +148,96 @@
         "content": "$1"
       }
     }
+  },
+  "subtitle": {
+    "message": "Đăng nhập Deti bằng trình duyệt này",
+    "description": "Header subtitle"
+  },
+  "refresh": {
+    "message": "Làm mới",
+    "description": "Button: look again for Deti and the cookies"
+  },
+  "localTitle": {
+    "message": "Máy này",
+    "description": "Heading of the same-machine section"
+  },
+  "localLooking": {
+    "message": "Đang tìm Deti trên máy này…",
+    "description": "While looking for the local Deti"
+  },
+  "localFound": {
+    "message": "Deti trên máy này (cổng $P1$, khoá $P2$). Bấm Kết nối ở trang bạn đã đăng nhập.",
+    "description": "Local Deti found; $1 = port, $2 = key fingerprint",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "localMissing": {
+    "message": "Không thấy Deti trên máy này. Hãy mở Deti, hoặc nhập địa chỉ nếu Deti dùng cổng khác. Deti ở máy khác: dùng «Sao chép phiên» bên dưới.",
+    "description": "No local Deti"
+  },
+  "localKeyChanged": {
+    "message": "Deti ở cổng $P1$ giờ có khoá khác ($P2$). Nếu bạn vừa cài lại Deti, bấm «Dùng khoá này»; nếu không, có chương trình khác đang trả lời ở cổng đó.",
+    "description": "The local Deti key changed; $1 = port, $2 = new fingerprint",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "localTrust": {
+    "message": "Dùng khoá này",
+    "description": "Accept the local Deti's new key"
+  },
+  "addressLabel": {
+    "message": "Địa chỉ Deti trên máy này",
+    "description": "Label of the local Deti address field"
+  },
+  "errorBadAddress": {
+    "message": "Nhập dạng http://127.0.0.1:<cổng> (cổng của trang quản trị Deti).",
+    "description": "Invalid local Deti address"
+  },
+  "connect": {
+    "message": "Kết nối",
+    "description": "Button: hand the session to Deti on this machine"
+  },
+  "connectSending": {
+    "message": "Đang gửi phiên $P1$ cho Deti…",
+    "description": "While connecting; $1 = site",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "connectDone": {
+    "message": "Xong: Deti đang đăng nhập $P1$ bằng phiên này.",
+    "description": "After Deti took the session; $1 = site",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "connectFailed": {
+    "message": "Deti không nhận phiên $P1$. Thử lại.",
+    "description": "Connect failed; $1 = site",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "localPrivacy": {
+    "message": "Kết nối khoá phiên cho Deti trên máy này và chỉ gửi tới 127.0.0.1. Không đọc mật khẩu hay mã 2FA.",
+    "description": "Privacy note of the same-machine section"
   }
 }

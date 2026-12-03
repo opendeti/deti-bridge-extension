@@ -1,9 +1,8 @@
-// The sites Deti Bridge knows: the Deti plugin / provider id each one signs in, its cookie domains (what a session needs, the same
-// set the plugin's local bridge accepts) and the tab hosts that mean "this tab is that site".
+// The sites Deti Bridge knows: the Deti provider id each one signs in, its cookie domains (what a session needs, the same
+// set the provider's runtime accepts) and the tab hosts that mean "this tab is that site".
 export const SITES = [
   {
     id: "google-flow",
-    server: "deti/google-flow-mcp",
     title: "Google Flow",
     home: "labs.google",
     domains: ["google.com", "labs.google", "flow.google.com"],
@@ -11,7 +10,6 @@ export const SITES = [
   },
   {
     id: "muse-ai",
-    server: "deti/muse-ai-mcp",
     title: "Muse AI",
     home: "meta.ai",
     domains: ["muse.ai", "meta.ai", "meta.com", "facebook.com"],

@@ -1,6 +1,6 @@
 {
   "name": "deti-bridge-extension",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "description": "Deti Bridge browser extension (plain files, no bundler).",
