@@ -1,0 +1,13 @@
+{
+  "name": "deti-bridge-extension",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Deti Bridge browser extension (plain files, no bundler).",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build": "node scripts/check.mjs && node --test \"tests/*.test.mjs\""
+  }
+}

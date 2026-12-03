@@ -59,7 +59,29 @@
         Transfers session cookies strictly to <code>127.0.0.1</code> on this machine.
         Passwords and 2FA codes are never accessed.
       </p>
+
+      <section class="copy-section" aria-labelledby="copyTitle">
+        <div id="copyTitle" class="section-label" data-i18n="copyTitle">Another machine</div>
+        <p class="hint" data-i18n="copyLead">Deti runs on another machine? Copy the session here and paste it on Deti's admin page.</p>
+
+        <div id="paired" class="pair-row" hidden>
+          <span class="pair-text"><span data-i18n="pairedWith">Paired with Deti</span> <code id="pairedFingerprint"></code></span>
+          <button id="pairChange" class="link-btn" type="button" data-i18n="pairChange">Change</button>
+        </div>
+        <form id="pairForm" class="field pair-form" hidden>
+          <label for="detiKey"><span data-i18n="pairLabel">Deti key (from the admin page, «Paste session»)</span></label>
+          <div class="pair-input">
+            <input id="detiKey" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="pairPlaceholder" placeholder="deti-key.v1.…" />
+            <button class="secondary-btn" type="submit" data-i18n="pairSave">Save</button>
+          </div>
+          <button id="pairCancel" class="link-btn" type="button" data-i18n="pairCancel" hidden>Cancel</button>
+        </form>
+
+        <div id="siteList" class="site-list"></div>
+        <div id="copyStatus" class="status" role="status" hidden></div>
+        <p class="privacy" data-i18n="copyPrivacy">The copied text is sealed to your Deti, works once for 10 minutes and is never shown here.</p>
+      </section>
     </main>
-    <script src="popup.js"></script>
+    <script type="module" src="popup.js"></script>
   </body>
 </html>

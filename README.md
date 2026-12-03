@@ -26,6 +26,20 @@ Thay vì mở một cửa sổ Chromium tách biệt để đăng nhập lại t
 
 ---
 
+## Máy khác: «Sao chép phiên»
+
+Khi Deti chạy ở máy khác (trang quản trị qua VPS / tunnel), trình duyệt này không đẩy được phiên qua `127.0.0.1`. Thay vào đó:
+
+1. Trên trang quản trị của Deti: **Ảnh & Video → Kết nối → Dán phiên**, bấm **Chép khoá Deti**.
+2. Trong Deti Bridge, mục **Máy khác**: dán khoá Deti rồi **Lưu** (mỗi trình duyệt một lần). Kiểm dấu vân tay khớp với trang quản trị.
+3. Bấm **Sao chép phiên** ở dòng Google Flow hoặc Muse AI, rồi dán vào ô của trang quản trị.
+
+Đoạn sao chép được khoá cho đúng Deti đó (X25519 + HKDF-SHA256 + AES-256-GCM, khoá tạm mỗi lần), ghi tên trang, hết hạn sau 10 phút và chỉ dùng được một lần. Nó không bao giờ hiện trên màn hình hay ghi log; Deti mở ra, chuyển cookie cho plugin rồi bỏ đi, không lưu lại. Cần Chrome / Edge / Brave bản 133 trở lên (WebCrypto X25519).
+
+Kiểm tra: `npm run build` (kiểm manifest, locale, cú pháp và chạy test của `session-seal.js`).
+
+---
+
 ## Giao thức Discovery cho Plugin Deti mới
 
 Mọi plugin MCP hỗ trợ Deti Bridge chỉ cần mở HTTP bridge trên `127.0.0.1` trong dải cổng `37421..37440` với:

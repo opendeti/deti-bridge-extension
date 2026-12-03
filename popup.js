@@ -1,19 +1,14 @@
+import { MAX_SESSION_CHARS, parseDetiKey, SealError, sealSession } from "./session-seal.js";
+import { cookiesForSite, hostMatchesDomain, siteForHost, SITES } from "./sites.js";
+
 const PORTS = Array.from({ length: 20 }, (_, index) => 37421 + index);
 
-const KNOWN_PLUGINS = {
-  "deti/google-flow-mcp": {
-    pluginId: "google-flow",
-    pluginTitle: "Google Flow",
-    domains: ["google.com", "labs.google", "flow.google.com"],
-    tabHosts: ["labs.google", "flow.google.com"],
-  },
-  "deti/muse-ai-mcp": {
-    pluginId: "muse-ai",
-    pluginTitle: "Muse AI",
-    domains: ["muse.ai", "meta.ai", "meta.com", "facebook.com"],
-    tabHosts: ["muse.ai", "agent.meta.ai", "meta.ai"],
-  },
-};
+const KNOWN_PLUGINS = Object.fromEntries(
+  SITES.map((site) => [site.server, { pluginId: site.id, pluginTitle: site.title, domains: site.domains, tabHosts: site.tabHosts }]),
+);
+
+/** A message of the extension's own locales (_locales/<lang>/messages.json). */
+const msg = (key, subs) => chrome.i18n?.getMessage(key, subs) || key;
 
 const statusElement = document.querySelector("#status");
 const tabHintElement = document.querySelector("#tabHint");
@@ -35,13 +30,6 @@ function setStatus(message, state = "") {
   statusElement.className = `status ${state}`.trim();
 }
 
-function hostMatchesDomain(hostname, domain) {
-  if (!hostname || !domain) return false;
-  const host = hostname.toLowerCase();
-  const normalized = domain.replace(/^\./, "").toLowerCase();
-  return host === normalized || host.endsWith(`.${normalized}`);
-}
-
 function entryMatchesActiveTab(entry, hostname) {
   if (!hostname) return false;
   const fallback = Object.values(KNOWN_PLUGINS).find((item) => item.pluginId === entry.pluginId);
@@ -50,14 +38,8 @@ function entryMatchesActiveTab(entry, hostname) {
 }
 
 function detectKnownPluginForTab(hostname) {
-  if (!hostname) return null;
-  for (const spec of Object.values(KNOWN_PLUGINS)) {
-    const hosts = spec.tabHosts || spec.domains;
-    if (hosts.some((domain) => hostMatchesDomain(hostname, domain))) {
-      return spec;
-    }
-  }
-  return null;
+  const site = siteForHost(hostname);
+  return site ? KNOWN_PLUGINS[site.server] : null;
 }
 
 async function getActiveTabHostname() {
@@ -335,13 +317,15 @@ async function initialize() {
   activeTabHostname = await getActiveTabHostname();
   discoveredBridges = await discoverAllBridges(activeTabHostname);
   selectedPort = discoveredBridges[0]?.port ?? null;
+  // no Deti plugin on this machine: «Another machine» is the likely way, so it comes first
+  document.body.classList.toggle("remote-first", discoveredBridges.length === 0);
   renderPluginList();
   renderTabHint();
   await updateSelectedBridgeView();
 }
 
 refreshButton.addEventListener("click", () => {
-  void initialize();
+  void initialize().then(renderCopySection);
 });
 
 connectButton.addEventListener("click", async () => {
@@ -406,4 +390,130 @@ connectButton.addEventListener("click", async () => {
   }
 });
 
-void initialize();
+// ───────────── «Copy session»: for a Deti on another machine ─────────────
+// The Deti key (public) is pasted here once and kept in this browser's extension storage. «Copy session» seals one site's cookies
+// to it and puts the text on the clipboard; the text is never shown and never logged.
+
+const STORE_KEY = "detiKey";
+const pairedElement = document.querySelector("#paired");
+const pairedFingerprintElement = document.querySelector("#pairedFingerprint");
+const pairFormElement = document.querySelector("#pairForm");
+const detiKeyInput = document.querySelector("#detiKey");
+const pairChangeButton = document.querySelector("#pairChange");
+const pairCancelButton = document.querySelector("#pairCancel");
+const siteListElement = document.querySelector("#siteList");
+const copyStatusElement = document.querySelector("#copyStatus");
+
+let paired = null;
+
+function setCopyStatus(message, state = "") {
+  copyStatusElement.hidden = !message;
+  copyStatusElement.textContent = message;
+  copyStatusElement.className = `status ${state}`.trim();
+}
+
+async function loadPairing() {
+  try {
+    const stored = (await chrome.storage.local.get(STORE_KEY))[STORE_KEY];
+    paired = stored && typeof stored.key === "string" ? await parseDetiKey(stored.key) : null;
+  } catch {
+    paired = null;
+  }
+}
+
+function renderPairing(editing = false) {
+  const showForm = editing || !paired;
+  pairFormElement.hidden = !showForm;
+  pairedElement.hidden = showForm;
+  pairCancelButton.hidden = !paired;
+  if (paired) pairedFingerprintElement.textContent = paired.fingerprint;
+  if (showForm) detiKeyInput.value = "";
+}
+
+pairFormElement.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    const parsed = await parseDetiKey(detiKeyInput.value);
+    await chrome.storage.local.set({ [STORE_KEY]: { key: parsed.key } });
+    paired = parsed;
+    renderPairing();
+    setCopyStatus(msg("pairSaved", [parsed.fingerprint]), "ready");
+    await renderCopySection();
+  } catch (error) {
+    setCopyStatus(msg(error instanceof SealError && error.reason === "noCrypto" ? "errorNoCrypto" : "errorBadKey"), "error");
+  }
+});
+pairChangeButton.addEventListener("click", () => renderPairing(true));
+pairCancelButton.addEventListener("click", () => renderPairing(false));
+
+async function siteCookies(site) {
+  return cookiesForSite(site, await collectCookiesForDomains(site.domains));
+}
+
+const formatSize = (chars) => `${(chars / 1024).toLocaleString(undefined, { maximumFractionDigits: 1 })} KB`;
+
+async function copySession(site, button) {
+  if (!paired) {
+    renderPairing(true);
+    setCopyStatus(msg("errorNotPaired"), "error");
+    return;
+  }
+  button.disabled = true;
+  setCopyStatus(msg("copyReading", [site.title]));
+  try {
+    const sealed = await sealSession({
+      detiKey: paired.key,
+      site: site.id,
+      cookies: await siteCookies(site),
+      browser: navigator.userAgent,
+      profile: profileInput.value.trim() || "Chrome",
+    });
+    await navigator.clipboard.writeText(sealed.text);
+    const until = new Date(sealed.expiresAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    setCopyStatus(msg("copyDone", [site.title, formatSize(sealed.text.length), until]), "ready");
+  } catch (error) {
+    const reason = error instanceof SealError ? error.reason : "";
+    const key = { noCookies: "errorNoCookies", tooLarge: "errorTooLarge", badKey: "errorBadKey", noCrypto: "errorNoCrypto" }[reason] ?? "errorCopy";
+    setCopyStatus(msg(key, [site.title, site.home, formatSize(MAX_SESSION_CHARS)]), "error");
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function renderCopySection() {
+  const counts = await Promise.all(SITES.map((site) => siteCookies(site).then((list) => list.length).catch(() => 0)));
+  siteListElement.textContent = "";
+  SITES.forEach((site, index) => {
+    const row = document.createElement("div");
+    row.className = `site-row${site.tabHosts.some((host) => hostMatchesDomain(activeTabHostname, host)) ? " current" : ""}`;
+    const main = document.createElement("div");
+    main.className = "plugin-main";
+    const name = document.createElement("div");
+    name.className = "plugin-name";
+    name.textContent = site.title;
+    const meta = document.createElement("div");
+    meta.className = "plugin-port";
+    meta.textContent = counts[index] ? msg("siteCookies", [String(counts[index]), site.home]) : msg("siteSignedOut", [site.home]);
+    main.append(name, meta);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "secondary-btn";
+    button.textContent = msg("copySession");
+    button.disabled = !counts[index];
+    button.addEventListener("click", () => void copySession(site, button));
+    row.append(main, button);
+    siteListElement.append(row);
+  });
+}
+
+function localizePage() {
+  for (const element of document.querySelectorAll("[data-i18n]")) element.textContent = msg(element.dataset.i18n);
+  for (const element of document.querySelectorAll("[data-i18n-placeholder]")) element.placeholder = msg(element.dataset.i18nPlaceholder);
+}
+
+localizePage();
+void initialize().then(async () => {
+  await loadPairing();
+  renderPairing();
+  await renderCopySection();
+});

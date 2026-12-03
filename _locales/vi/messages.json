@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Deti Bridge",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Chuyển phiên đăng nhập của một trang cho Deti: tới plugin Deti trên máy này, hoặc thành đoạn đã khoá để dán vào Deti ở máy khác.",
+    "description": "Extension description"
+  },
+  "copyTitle": {
+    "message": "Máy khác",
+    "description": "Heading of the copy-session section"
+  },
+  "copyLead": {
+    "message": "Deti chạy ở máy khác? Sao chép phiên ở đây rồi dán vào trang quản trị của Deti («Kết nối» → «Dán phiên»).",
+    "description": "Lead of the copy-session section"
+  },
+  "pairedWith": {
+    "message": "Đã ghép với Deti",
+    "description": "Before the fingerprint of the saved Deti key"
+  },
+  "pairChange": {
+    "message": "Đổi",
+    "description": "Change the saved Deti key"
+  },
+  "pairLabel": {
+    "message": "Khoá Deti (trang quản trị → «Kết nối» → «Dán phiên»)",
+    "description": "Label of the Deti key field"
+  },
+  "pairPlaceholder": {
+    "message": "deti-key.v1.…",
+    "description": "Placeholder of the Deti key field"
+  },
+  "pairSave": {
+    "message": "Lưu",
+    "description": "Save the Deti key"
+  },
+  "pairCancel": {
+    "message": "Huỷ",
+    "description": "Keep the saved Deti key"
+  },
+  "pairSaved": {
+    "message": "Đã lưu khoá Deti. Dấu vân tay $P1$: kiểm xem có khớp trang quản trị không.",
+    "description": "After saving the key; $1 = fingerprint",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCookies": {
+    "message": "$P1$ cookie từ $P2$",
+    "description": "Row detail; $1 = count, $2 = site host",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "siteSignedOut": {
+    "message": "Hồ sơ này chưa đăng nhập $P1$",
+    "description": "Row detail when no cookies; $1 = site host",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "copySession": {
+    "message": "Sao chép phiên",
+    "description": "Button: copy the sealed session"
+  },
+  "copyReading": {
+    "message": "Đang đọc phiên $P1$…",
+    "description": "While sealing; $1 = site",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyDone": {
+    "message": "Đã sao chép phiên $P1$ ($P2$). Dán vào trang quản trị của Deti trước $P3$. Chỉ dùng được một lần.",
+    "description": "After copying; $1 = site, $2 = size, $3 = time",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "copyPrivacy": {
+    "message": "Đoạn sao chép được khoá cho Deti của bạn, dùng một lần trong 10 phút và không bao giờ hiện ở đây. Không đọc mật khẩu hay mã 2FA.",
+    "description": "Privacy note of the copy section"
+  },
+  "errorBadKey": {
+    "message": "Đây không phải khoá Deti. Chép lại từ trang quản trị («Chép khoá Deti»).",
+    "description": "Invalid Deti key"
+  },
+  "errorNotPaired": {
+    "message": "Dán khoá Deti từ trang quản trị trước đã.",
+    "description": "Copy pressed without a key"
+  },
+  "errorNoCookies": {
+    "message": "Hồ sơ này chưa có cookie đăng nhập $P1$. Đăng nhập $P2$ trong một tab ở đây trước.",
+    "description": "No cookies; $1 = site, $2 = host",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errorTooLarge": {
+    "message": "Phiên $P1$ lớn hơn mức Deti nhận ($P3$).",
+    "description": "Too large; $1 = site, $3 = limit",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errorNoCrypto": {
+    "message": "Trình duyệt này không khoá được phiên. Cập nhật Chrome, Edge hoặc Brave (bản 133 trở lên).",
+    "description": "No X25519 in WebCrypto"
+  },
+  "errorCopy": {
+    "message": "Không sao chép được phiên $P1$. Thử lại.",
+    "description": "Other copy error; $1 = site",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  }
+}

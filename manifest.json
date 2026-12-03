@@ -1,9 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "Deti Bridge",
-  "version": "1.1.0",
-  "description": "All-in-one browser session bridge for Deti MCP plugins (Muse AI, Google Flow, and future plugins) strictly over localhost without passwords.",
-  "permissions": ["cookies", "activeTab"],
+  "name": "__MSG_extName__",
+  "version": "1.2.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "permissions": [
+    "cookies",
+    "activeTab",
+    "storage",
+    "clipboardWrite"
+  ],
   "host_permissions": [
     "https://google.com/*",
     "https://*.google.com/*",
